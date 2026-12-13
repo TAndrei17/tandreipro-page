@@ -49,3 +49,19 @@ After updating dependencies, run the checks before committing:
 yarn lint
 yarn build
 ```
+
+## Social previews
+
+The production build generates HTML with localized Open Graph and Twitter metadata
+for every public route in `src/constants/routes.ts`. SEO copy is shared with the
+client through `src/localization/seo.ts`; the Spanish homepage remains the SPA
+fallback. The three `public/social-preview-{es,en,ru}.jpg` images use the same
+photo as `src/assets/images/tandrei-photo.jpeg` and are shared across each
+language's pages. The old `/preview.jpg` URL redirects to the Spanish image.
+
+Deploy `dist/` on a host that serves matching extensionless `.html` files before
+the SPA fallback. Cloudflare Pages supports this behavior; verify both direct
+localized URLs and the fallback when changing hosting or redirect rules. After
+`yarn build`, run `node --test tests/social-metadata.test.mjs` to check the
+generated metadata. After deployment, request a fresh scrape of affected URLs
+using each social platform's debugging tools; previews may remain cached.
