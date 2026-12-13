@@ -1,3 +1,5 @@
+import { seoTranslations } from './seo';
+
 import { contactTextEs } from '@assets/articles/contact';
 import { legalTextEs } from '@assets/articles/legal';
 import { positionTextEs } from '@assets/articles/position';
@@ -7,31 +9,7 @@ import { teamWorkTextEs } from '@assets/articles/team';
 
 const es = {
 	translation: {
-		browserTabs: {
-			browserTabDefault: 'Andrei Trunkin | Desarrollador Full Stack',
-			browserTabPageNotFound: 'Esta página no existe',
-			browserTabServices: 'Andrei Trunkin | Servicios',
-			browserTabAboutMe: 'Andrei Trunkin | Sobre mí',
-			browserTabContact: 'Andrei Trunkin | Contacto',
-			browserTabQuestionsPublic: 'Andrei Trunkin | Sus Preguntas',
-			browserTabLegal: 'Andrei Trunkin | Aviso Legal',
-			browserTabDashboard: 'AT | Panel de control',
-		},
-
-		seoDescriptions: {
-			home: 'Desarrollador Full Stack: sitios web y aplicaciones con React, servidores con Node.js y Express e integración con PostgreSQL y Redis.',
-			services:
-				'Sitios web, tiendas online, aplicaciones móviles y soporte técnico con tecnologías actuales.',
-			about:
-				'Conoce a Andrei Trunkin, desarrollador Full Stack que trabaja con React, Node.js, Express, PostgreSQL y Redis.',
-			contact:
-				'Contacta con Andrei Trunkin para hablar sobre un sitio web, una aplicación móvil o una integración backend.',
-			questions:
-				'Preguntas y respuestas públicas sobre desarrollo frontend, backend, sitios web y aplicaciones móviles.',
-			legal: 'Información legal y condiciones de privacidad del sitio web de Andrei Trunkin.',
-			dashboard: 'Panel de administración del sitio web.',
-			notFound: 'La página que buscas no existe o ha sido movida.',
-		},
+		...seoTranslations.es,
 
 		pageNotFoundDescription: 'La página que buscas no existe o ha sido movida',
 		toHome: 'Volver al inicio',

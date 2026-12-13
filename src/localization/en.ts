@@ -1,3 +1,5 @@
+import { seoTranslations } from './seo';
+
 import { contactTextEn } from '@assets/articles/contact';
 import { legalTextEn } from '@assets/articles/legal';
 import { positionTextEn } from '@assets/articles/position';
@@ -7,31 +9,7 @@ import { teamWorkTextEn } from '@assets/articles/team';
 
 const en = {
 	translation: {
-		browserTabs: {
-			browserTabDefault: 'Andrei Trunkin | Full-Stack Developer',
-			browserTabPageNotFound: 'This page does not exist',
-			browserTabServices: 'Andrei Trunkin | Services',
-			browserTabAboutMe: 'Andrei Trunkin | About Me',
-			browserTabContact: 'Andrei Trunkin | Contact',
-			browserTabQuestionsPublic: 'Andrei Trunkin | Your Questions',
-			browserTabLegal: 'Andrei Trunkin | Legal & Privacy',
-			browserTabDashboard: 'AT | Dashboard',
-		},
-
-		seoDescriptions: {
-			home: 'Full-stack developer building websites and apps with React, servers with Node.js and Express, and PostgreSQL and Redis integrations.',
-			services:
-				'Websites, online stores, mobile applications, and technical support built with current technologies.',
-			about:
-				'Learn more about Andrei Trunkin, a full-stack developer working with React, Node.js, Express, PostgreSQL, and Redis.',
-			contact:
-				'Contact Andrei Trunkin to discuss a website, mobile application, or backend integration.',
-			questions:
-				'Public questions and answers about frontend, backend, websites, and mobile applications.',
-			legal: 'Legal information and privacy terms for the Andrei Trunkin website.',
-			dashboard: 'Website administration dashboard.',
-			notFound: 'The page you are looking for does not exist or has been moved.',
-		},
+		...seoTranslations.en,
 
 		pageNotFoundDescription: 'The page you are looking for does not exist or has been moved',
 		toHome: 'Back to Home',

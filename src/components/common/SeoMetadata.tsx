@@ -8,47 +8,17 @@ import {
 	getPageFromPath,
 	PAGE_PATHS,
 	type Language,
-	type PublicPage,
 } from '@constants/routes';
-
-const seoByPage: Record<PublicPage, { titleKey: string; descriptionKey: string }> = {
-	home: { titleKey: 'browserTabs.browserTabDefault', descriptionKey: 'seoDescriptions.home' },
-	services: {
-		titleKey: 'browserTabs.browserTabServices',
-		descriptionKey: 'seoDescriptions.services',
-	},
-	about: {
-		titleKey: 'browserTabs.browserTabAboutMe',
-		descriptionKey: 'seoDescriptions.about',
-	},
-	contact: {
-		titleKey: 'browserTabs.browserTabContact',
-		descriptionKey: 'seoDescriptions.contact',
-	},
-	questions: {
-		titleKey: 'browserTabs.browserTabQuestionsPublic',
-		descriptionKey: 'seoDescriptions.questions',
-	},
-	legal: {
-		titleKey: 'browserTabs.browserTabLegal',
-		descriptionKey: 'seoDescriptions.legal',
-	},
-};
+import { openGraphLocaleByLanguage, seoByPage } from '@localization/seo';
 
 const dashboardSeo = {
-	titleKey: 'browserTabs.browserTabDashboard',
-	descriptionKey: 'seoDescriptions.dashboard',
+	titleKey: 'browserTabDashboard',
+	descriptionKey: 'dashboard',
 };
 
 const notFoundSeo = {
-	titleKey: 'browserTabs.browserTabPageNotFound',
-	descriptionKey: 'seoDescriptions.notFound',
-};
-
-const openGraphLocaleByLanguage: Record<Language, string> = {
-	es: 'es_ES',
-	en: 'en_US',
-	ru: 'ru_RU',
+	titleKey: 'browserTabPageNotFound',
+	descriptionKey: 'notFound',
 };
 
 const getOrCreateLink = (selector: string, rel: string) => {
@@ -88,9 +58,13 @@ const SeoMetadata = () => {
 			: normalizedPath === DASHBOARD_PAGE_PATH
 				? dashboardSeo
 				: notFoundSeo;
-		const title = t(seo.titleKey);
-		const description = t(seo.descriptionKey);
+		const title = t(`browserTabs.${seo.titleKey}`);
+		const description = t(`seoDescriptions.${seo.descriptionKey}`);
 		const canonicalUrl = new URL(normalizedPath, window.location.origin).toString();
+		const socialImage = new URL(
+			`/social-preview-${language}.jpg`,
+			window.location.origin
+		).toString();
 		const canonicalLink = getOrCreateLink('link[rel="canonical"]', 'canonical');
 		const openGraphUrl = getOrCreateMeta('meta[property="og:url"]', 'property', 'og:url');
 
@@ -104,9 +78,15 @@ const SeoMetadata = () => {
 			description;
 		getOrCreateMeta('meta[property="og:locale"]', 'property', 'og:locale').content =
 			openGraphLocaleByLanguage[language];
+		getOrCreateMeta('meta[property="og:image"]', 'property', 'og:image').content = socialImage;
+		getOrCreateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt').content =
+			t('socialImageAlt');
 		getOrCreateMeta('meta[name="twitter:title"]', 'name', 'twitter:title').content = title;
 		getOrCreateMeta('meta[name="twitter:description"]', 'name', 'twitter:description').content =
 			description;
+		getOrCreateMeta('meta[name="twitter:image"]', 'name', 'twitter:image').content = socialImage;
+		getOrCreateMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt').content =
+			t('socialImageAlt');
 
 		document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"]').forEach((link) => {
 			link.remove();

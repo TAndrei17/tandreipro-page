@@ -1,3 +1,5 @@
+import { seoTranslations } from './seo';
+
 import { contactTextRu } from '@assets/articles/contact';
 import { legalTextRu } from '@assets/articles/legal';
 import { positionTextRu } from '@assets/articles/position';
@@ -7,30 +9,7 @@ import { teamWorkTextRu } from '@assets/articles/team';
 
 const ru = {
 	translation: {
-		browserTabs: {
-			browserTabDefault: 'Андрей Трунькин | Full Stack-разработчик',
-			browserTabPageNotFound: 'Эта страница не существует',
-			browserTabServices: 'Андрей Трунькин | Услуги',
-			browserTabAboutMe: 'Андрей Трунькин | Обо мне',
-			browserTabContact: 'Андрей Трунькин | Контакты',
-			browserTabQuestionsPublic: 'Андрей Трунькин | Ваши вопросы',
-			browserTabLegal: 'Андрей Трунькин | Правовая информация',
-			browserTabDashboard: 'AT| Панель управления',
-		},
-
-		seoDescriptions: {
-			home: 'Full Stack-разработчик: сайты и приложения на React, серверная логика на Node.js и Express, работа с PostgreSQL и Redis.',
-			services:
-				'Сайты, интернет-магазины, мобильные приложения и техническая поддержка на актуальных технологиях.',
-			about:
-				'Подробнее об Андрее Трунькине, Full Stack-разработчике, работающем с React, Node.js, Express, PostgreSQL и Redis.',
-			contact:
-				'Свяжитесь с Андреем Трунькиным, чтобы обсудить сайт, мобильное приложение или серверную интеграцию.',
-			questions: 'Публичные вопросы и ответы о frontend, backend, сайтах и мобильных приложениях.',
-			legal: 'Правовая информация и условия конфиденциальности сайта Андрея Трунькина.',
-			dashboard: 'Панель управления сайтом.',
-			notFound: 'Страница, которую вы ищете, не существует или перемещена.',
-		},
+		...seoTranslations.ru,
 
 		pageNotFoundDescription: 'Страница, которую вы ищете, не существует или перемещена',
 		toHome: 'Вернуться на главную',
